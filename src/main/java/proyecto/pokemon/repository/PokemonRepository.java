@@ -1,5 +1,11 @@
 package proyecto.pokemon.repository;
 
-public interface PokemonRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import proyecto.pokemon.model.Pokemon;
+
+
+public interface PokemonRepository extends JpaRepository<Pokemon, Long> {
+
+    
 
 }

@@ -1,10 +1,16 @@
 package proyecto.pokemon.model;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -80,4 +86,18 @@ public class Pokemon {
     @Column(nullable = false)
     private double nivel;
 
+    @ManyToOne
+    @JoinColumn(name = "id_tipo", nullable = false)
+    private Tipo tipo;
+
+    @ManyToOne
+    @JoinColumn(name = "id_habilidad", nullable = false)
+    private Habilidad habilidad;
+
+    @ManyToMany
+    @JoinTable(
+    name = "pokemon_movimientos",
+    joinColumns = @JoinColumn(name = "num_pokedex"),
+    inverseJoinColumns = @JoinColumn(name = "id_movimiento"))
+    private List<Movimiento> movimientos;   
 }
